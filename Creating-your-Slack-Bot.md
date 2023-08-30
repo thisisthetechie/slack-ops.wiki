@@ -16,7 +16,7 @@ Confirm your scopes, features and redirect URL (it will read "example.com" - don
 ## Installing in your Workspace
 Next up, you will need to install the App into your Slack Workspace. This is as simple as clicking the **Install to Workspace** button and following the instructions. I recommend installing the app into a public channel where Ops Notifications are consumed by your users.
 
-Once it's installed in your workspace, you can head on over to *OAuth & Perissions* on the left menu and collect your **Bot User OAuth Token** which will be used later as the SLACK_BOT_TOKEN environment variable.
+Once it's installed in your workspace, you can head on over to **OAuth & Perissions** on the left menu and collect your **Bot User OAuth Token** which will be used later as the SLACK_BOT_TOKEN environment variable.
 
 You should now have all the basics that you need to spin up your SlackOps Bot and have it connect with your Slack Workspace. 
 
