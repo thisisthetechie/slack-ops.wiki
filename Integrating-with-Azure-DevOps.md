@@ -17,3 +17,31 @@ Create a new Build Pipeline, selecting the yml file at `/user-requests/create-ne
 Next, use this Pipeline to create the Hello World pipeline (`/user-requests/templates/hello_world.yml`) using the "User Requests" type.
 
 That's pretty much it, the **Hello World** pipeline is ready to rock. Make sure to capture the Pipeline ID and update your **Hello World** request type in `/application/src/request_types.py`.
+
+# Customising Pipelines
+There is a basic system to the Pipelines and this is designed to make things as simple as possible to add new requests.
+
+Without going into much detail, as a quick glance should be enough to understand the makeup of a request pipeline, a new pipeline will consist of 2 files:
+* The Script (currently Powershell) to perform the tasks 
+* The Pipeline YML to pass the script into the Request Pathway
+
+### The Script
+The Script has some key elements, such as carrying an "Output" variable that can be sent to the end user on completion of the request (if successful), but is mostly about actually performing the required tasks. 
+
+Scripts can be run in succession if it is needed to perform other tasks, this allows code to be reused
+
+### The Pipeline
+The YML will simply contain the configuration of how the script will be run, with or without any arguments and in what order multiple scripts will be run. This will then trigger the Request Pathway
+
+### Request Pathway
+The Request Pathway consists of a core template which is triggered by the Pipeline YML, passing in an object of the Scripts and their configuration if required. 
+
+The Pathway will perform the following steps:
+* Inform the User of receipt
+* Automatically Approve the request if no Ops Approval is required
+* Send and Await Ops Approval if required
+* Inform the User of approval
+* Perform Request Tasks
+* Notify User of completion
+* If failed, notify the User and Ops 
+* If rejected by Ops, notify the User of this and the comments provided on Rejection
