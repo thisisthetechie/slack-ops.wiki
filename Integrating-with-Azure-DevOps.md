@@ -9,6 +9,40 @@ The first thing you will need to do is create a new Azure DevOps Project, and gi
 * Project Name (you will have chosen this when you created the Project)
 * Azure DevOps Bearer Token (you will have to sort this out yourself, either a PAT token auth string or similar)
 
+### Service Connection
+You will need to create a Pipeline Service Connection in order for the scripts to be able to perform the required tasks.
+
+### Variables
+By default, when developing I create a number of variable groups to hold specific items, usually when deploying to multiple environments, subscriptions, locations etc. That's probably overkill for this project, but there are some variables that are required - just make sure that the list of Variable Groups is correct within `/user-requests/perform_request.yml` and `/scheduled-tasks/scheduled_tasks.yml`
+
+* **service_connection_name**
+
+This contains the name of the service connection you have created in the previous step
+
+* **channel**
+
+This is the ID of the **private** channel where Ops Request Approvals will go to 
+
+* **icon_approved**
+
+The icon to use for approved requests (e.g. :thumbsup: `:thumbsup:`)
+
+* **icon_rejected**
+
+The icon to use for rejected requests (e.g. :thumbsdown: `:thumbsdown:`)
+
+* **icon_failed**
+
+The icon to use for failed requests (e.g. :x: `:x:`)
+
+* **icon_processing**
+
+The icon to use for approved requests (e.g. :repeat: `:repeat:`)
+
+* **icon_complete**
+
+The icon to use for completed requests (e.g. :white_check_mark: `:white_check_mark:`)
+
 # Creating your first Pipeline
 There is a bit of a setup for the Pipelines as they need to have a couple of specific Variables adding that can be overwritten when running the pipeline. Sadly, this is not something that can be handled within the YML for... Reasons... But with that in mind, there is a basic "Create Pipeline" task that can be used to simplify that and ensure bits aren't forgotten.
 
