@@ -16,4 +16,4 @@ Create a new Build Pipeline, selecting the yml file at `/user-requests/create-ne
 
 Next, use this Pipeline to create the Hello World pipeline (`/user-requests/templates/hello_world.yml`) using the "User Requests" type.
 
-That's pretty much it, the *Hello World* pipeline is ready to rock. Make sure to capture the Pipeline ID and update your **Hello World** request type in `/application/src/request_types.py`.
+That's pretty much it, the **Hello World** pipeline is ready to rock. Make sure to capture the Pipeline ID and update your **Hello World** request type in `/application/src/request_types.py`.
