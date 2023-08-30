@@ -12,9 +12,11 @@ The first thing you will need to do is create a new Azure DevOps Project, and gi
 ### Service Connection
 You will need to create a Pipeline Service Connection in order for the scripts to be able to perform the required tasks.
 
-### Variables
-By default, when developing I create a number of variable groups to hold specific items, usually when deploying to multiple environments, subscriptions, locations etc. That's probably overkill for this project, but there are some variables that are required - just make sure that the list of Variable Groups is correct within `/user-requests/perform_request.yml` and `/scheduled-tasks/scheduled_tasks.yml`
+### Variable Groups
 
+By default I create a number of variable groups to hold specific items, usually when deploying to multiple environments, subscriptions, locations etc. That's probably overkill for this project, but there are some variables that are required *just make sure that the list of Variable Groups you prefer to use is correct within `/user-requests/perform_request.yml` and `/scheduled-tasks/scheduled_tasks.yml`*.
+
+### Required Variables
 * **service_connection_name**
 
 This contains the name of the service connection you have created in the previous step
