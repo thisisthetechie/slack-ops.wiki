@@ -49,20 +49,20 @@ The icon to use for approved requests (e.g. :repeat: `repeat`)
 
 The icon to use for completed requests (e.g. :white_check_mark: `white_check_mark`)
 
-![](https://github.com/thisisthetechie/slack-ops/blob/main/application/screenshots/variables.png)
+![](https://github.com/thisisthetechie/slack-ops/blob/main/screenshots/variables.png)
 
 # Creating your first Pipeline
 There is a bit of a setup for the Pipelines as they need to have a couple of specific Variables adding that can be overwritten when running the pipeline. Sadly, this is not something that can be handled within the YML for... Reasons... But with that in mind, there is a basic "Create Pipeline" task that can be used to simplify that and ensure bits aren't forgotten.
 
 First, edit the permissions on your pipeline's root to allow your Build Agent the ability to **Edit Build Pipeline**
 
-![](https://github.com/thisisthetechie/slack-ops/blob/main/application/screenshots/edit_build_pipeline.png?raw=true)
+![](https://github.com/thisisthetechie/slack-ops/blob/main/screenshots/edit_build_pipeline.png?raw=true)
 
 Create a new Build Pipeline, selecting the yml file at `/user-requests/create-new-request.yml`.
 
 Next, use this Pipeline to create the Hello World pipeline (`/user-requests/templates/hello_world.yml`) using the "User Requests" type.
 
-![](https://github.com/thisisthetechie/slack-ops/blob/main/application/screenshots/create_pipeline.png?raw=true)
+![](https://github.com/thisisthetechie/slack-ops/blob/main/screenshots/create_pipeline.png?raw=true)
 
 That's pretty much it, the **Hello World** pipeline is ready to rock. Make sure to capture the Pipeline ID and update your **Hello World** request type in `/application/src/request_types.py`.
 
