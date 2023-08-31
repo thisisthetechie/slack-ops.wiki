@@ -14,12 +14,16 @@ You will need to create a Pipeline Service Connection in order for the scripts t
 
 ### Variable Groups
 
-By default I create a number of variable groups to hold specific items, usually when deploying to multiple environments, subscriptions, locations etc. That's probably overkill for this project, but there are some variables that are required *just make sure that the list of Variable Groups you prefer to use is correct within `/user-requests/perform_request.yml` and `/scheduled-tasks/scheduled_tasks.yml`*.
+By default I create a number of variable groups to hold specific items, usually when deploying to multiple environments, subscriptions, locations etc. That's probably overkill for this project, but there are some variables that are required *just make sure that the list of Variable Groups you prefer to use is correct within your pipeline yml files*.
 
 ### Required Variables
 * **service_connection_name**
 
 This contains the name of the service connection you have created in the previous step
+
+* **slack-bot-token**
+
+This contains the Slack Bot Token, obviously it's best kept secret (and you probably have it in a Key Vault, right?)
 
 * **channel**
 
@@ -27,26 +31,32 @@ This is the ID of the **private** channel where Ops Request Approvals will go to
 
 * **icon_approved**
 
-The icon to use for approved requests (e.g. :thumbsup: `:thumbsup:`)
+The icon to use for approved requests (e.g. :thumbsup: `thumbsup`)
 
 * **icon_rejected**
 
-The icon to use for rejected requests (e.g. :thumbsdown: `:thumbsdown:`)
+The icon to use for rejected requests (e.g. :thumbsdown: `thumbsdown`)
 
 * **icon_failed**
 
-The icon to use for failed requests (e.g. :x: `:x:`)
+The icon to use for failed requests (e.g. :x: `x`)
 
 * **icon_processing**
 
-The icon to use for approved requests (e.g. :repeat: `:repeat:`)
+The icon to use for approved requests (e.g. :repeat: `repeat`)
 
 * **icon_complete**
 
-The icon to use for completed requests (e.g. :white_check_mark: `:white_check_mark:`)
+The icon to use for completed requests (e.g. :white_check_mark: `white_check_mark`)
+
+![](https://github.com/thisisthetechie/slack-ops/blob/main/application/screenshots/variables.png)
 
 # Creating your first Pipeline
 There is a bit of a setup for the Pipelines as they need to have a couple of specific Variables adding that can be overwritten when running the pipeline. Sadly, this is not something that can be handled within the YML for... Reasons... But with that in mind, there is a basic "Create Pipeline" task that can be used to simplify that and ensure bits aren't forgotten.
+
+First, edit the permissions on your pipeline's root to allow your Build Agent the ability to **Edit Build Pipeline**
+
+![](https://github.com/thisisthetechie/slack-ops/blob/main/application/screenshots/edit_build_pipeline.png?raw=true)
 
 Create a new Build Pipeline, selecting the yml file at `/user-requests/create-new-request.yml`.
 
