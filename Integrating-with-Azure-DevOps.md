@@ -1,8 +1,8 @@
 Assuming you've been following along, you should now have a working SlackOps Bot that you can use to bring up slash commands and modal dialogues with some validating text inputs (that may or may not work properly).
 
-Now you need to integrate this with Azure DevOps to get the payloads working. It is by far a lot easier if you have this repo imported into your Azure DevOps Project - after all, that's how it was set up and originally developed!
+Now you need to integrate this with Azure DevOps to get the payloads working. 
 
-# Creating your Azure Project
+# Create your Azure Project
 The first thing you will need to do is create a new Azure DevOps Project, and give the following information to your SlackOps Bot via the relevant Environment Variables:
 
 * Organization Name (typically the bit after `dev.azure.com/`)
@@ -51,7 +51,10 @@ The icon to use for completed requests (e.g. :white_check_mark: `white_check_mar
 
 ![](https://github.com/thisisthetechie/slack-ops/blob/main/screenshots/variables.png)
 
-# Creating your first Pipeline
+# Import the Code
+This whole project was developed within Azure DevOps, so your first step should be to import SlackOps into your default repo in your new Azure DevOps Project. 
+
+# Create your first Pipeline
 There is a bit of a setup for the Pipelines as they need to have a couple of specific Variables adding that can be overwritten when running the pipeline. Sadly, this is not something that can be handled within the YML for... Reasons... But with that in mind, there is a basic "Create Pipeline" task that can be used to simplify that and ensure bits aren't forgotten.
 
 First, edit the permissions on your pipeline's root to allow your Build Agent the ability to **Edit Build Pipeline**
