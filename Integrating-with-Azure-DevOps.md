@@ -1,6 +1,6 @@
 Assuming you've been following along, you should now have a working SlackOps Bot that you can use to bring up slash commands and modal dialogues with some validating text inputs (that may or may not work properly).
 
-Now you need to integrate this with Azure DevOps to get the payloads working.
+Now you need to integrate this with Azure DevOps to get the payloads working. It is by far a lot easier if you have this repo imported into your Azure DevOps Project - after all, that's how it was set up and originally developed!
 
 # Creating your Azure Project
 The first thing you will need to do is create a new Azure DevOps Project, and give the following information to your SlackOps Bot via the relevant Environment Variables:
